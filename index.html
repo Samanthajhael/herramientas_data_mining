@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Llueve en La Morita? · Pronóstico en vivo</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --grid: #e6e8eb;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --seq-0: #eef5fe;
+    --seq-1: #cce3fd;
+    --seq-2: #84b9f3;
+    --seq-3: #2370cd;
+    --good: #0aac23;
+    --good-text: #006c10;
+    --critical: #dc3c3d;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 8px rgba(16, 24, 40, .04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111214;
+      --card: #191919;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --grid: #2c2e31;
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --series-3: #00a888;
+      --seq-0: #1f2733;
+      --seq-1: #1b3a63;
+      --seq-2: #1b64be;
+      --seq-3: #519ced;
+      --good: #0aac23;
+      --good-text: #3fd25a;
+      --critical: #dc3c3d;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text-primary);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--text-secondary); margin: 4px 0 0; }
+  h2 { font-size: 15px; margin: 0 0 4px; }
+  .nota { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .filtros label { font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
+  select, button {
+    font: inherit; font-size: 14px; color: var(--text-primary); background: var(--card);
+    border: 0; border-radius: 10px; padding: 8px 12px; box-shadow: var(--shadow); cursor: pointer;
+  }
+  button.primario { background: var(--series-1); color: #fff; align-self: flex-end; }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .grid { display: grid; gap: 16px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+  .dos { grid-template-columns: 1fr 1fr; margin-bottom: 16px; }
+  .tres { grid-template-columns: 2fr 1fr; margin-bottom: 16px; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; }
+  .kpi .etq { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .valor { font-size: 34px; font-weight: 700; margin: 6px 0 2px; line-height: 1.1; }
+  .kpi .det { font-size: 13px; color: var(--text-secondary); }
+  .kpi.hero { background: var(--series-1); color: #fff; }
+  .kpi.hero .etq, .kpi.hero .det { color: rgba(255, 255, 255, .85); }
+  .seis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .hora { background: var(--bg); border-radius: 12px; padding: 10px; text-align: center; }
+  .hora .h { font-weight: 600; }
+  .hora .p { font-size: 20px; font-weight: 700; margin: 4px 0; }
+  .hora .m { font-size: 12px; color: var(--text-secondary); }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .chip.si { background: var(--seq-1); color: var(--text-primary); }
+  .chip.no { background: var(--grid); color: var(--text-primary); }
+  .lienzo { position: relative; height: 240px; }
+  .lienzo.bajo { height: 200px; }
+  .franja { display: flex; flex-wrap: wrap; gap: 6px; }
+  .celda {
+    width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 15px; cursor: default;
+  }
+  .celda.ok { background: var(--good); }
+  .celda.mal { background: var(--critical); }
+  .leyenda { display: flex; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+  .leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .punto { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .matriz { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; font-size: 13px; }
+  .matriz .c { border-radius: 10px; padding: 14px 8px; text-align: center; }
+  .matriz .c b { display: block; font-size: 24px; }
+  .matriz .t { color: var(--text-secondary); display: flex; align-items: center; justify-content: center; padding: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; white-space: nowrap; }
+  th { color: var(--text-secondary); font-weight: 600; cursor: pointer; user-select: none; }
+  tbody tr:nth-child(odd) { background: var(--bg); }
+  .tabla { overflow-x: auto; max-height: 420px; }
+  .ok-t { color: var(--good-text); font-weight: 600; }
+  .mal-t { color: var(--critical); font-weight: 600; }
+  .vacio { color: var(--text-secondary); font-size: 14px; padding: 24px 0; text-align: center; }
+  .error { background: var(--critical); color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; display: none; }
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .dos, .tres { grid-template-columns: 1fr; }
+    .seis { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>¿Llueve en La Morita?</h1>
+      <p class="sub" id="subtitulo">Pronóstico de lluvia por hora · Tumbaco</p>
+    </div>
+    <div class="filtros">
+      <label>Modelo
+        <select id="fModelo"></select>
+      </label>
+      <label>Periodo
+        <select id="fRango">
+          <option value="24">Últimas 24 horas</option>
+          <option value="168">Últimos 7 días</option>
+          <option value="0" selected>Todos</option>
+        </select>
+      </label>
+      <button class="primario" id="btnActualizar" type="button">Actualizar ahora</button>
+    </div>
+  </header>
+
+  <div class="error" id="error"></div>
+
+  <!-- Fila 1 (patrón Z): lo más importante arriba -->
+  <section class="grid kpis">
+    <div class="card kpi hero">
+      <div class="etq">Próxima hora</div>
+      <div class="valor" id="kProx">—</div>
+      <div class="det" id="kProxDet"></div>
+    </div>
+    <div class="card kpi">
+      <div class="etq">Efectividad en vivo</div>
+      <div class="valor" id="kVivo">—</div>
+      <div class="det" id="kVivoDet"></div>
+    </div>
+    <div class="card kpi">
+      <div class="etq">Auditoría últimas 24 h</div>
+      <div class="valor" id="kAud">—</div>
+      <div class="det" id="kAudDet"></div>
+    </div>
+    <div class="card kpi">
+      <div class="etq">Modelo</div>
+      <div class="valor" id="kModelo" style="font-size:22px">—</div>
+      <div class="det" id="kModeloDet"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Próximas 6 horas</h2>
+    <p class="nota" id="notaSeis"></p>
+    <div class="seis" id="seis"></div>
+  </section>
+
+  <section class="grid dos">
+    <div class="card">
+      <h2>Temperatura (°C)</h2>
+      <p class="nota">Pronóstico de las próximas 6 horas</p>
+      <div class="lienzo bajo"><canvas id="gTemp" aria-label="Temperatura pronosticada"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Humedad relativa (%)</h2>
+      <p class="nota">Pronóstico de las próximas 6 horas</p>
+      <div class="lienzo bajo"><canvas id="gHum" aria-label="Humedad pronosticada"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid tres">
+    <div class="card">
+      <h2 id="tValor">Probabilidad de lluvia por hora</h2>
+      <p class="nota" id="nValor"></p>
+      <div class="lienzo"><canvas id="gValor" aria-label="Predicción por hora"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Aciertos y fallos hora a hora</h2>
+      <p class="nota">Cada cuadro es una hora ya verificada con la lluvia real</p>
+      <div class="franja" id="franja"></div>
+      <div class="leyenda">
+        <span><i class="punto" style="background:var(--good)"></i>✓ Acierto</span>
+        <span><i class="punto" style="background:var(--critical)"></i>✗ Fallo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid tres">
+    <div class="card">
+      <h2>Tendencia de la efectividad</h2>
+      <p class="nota">Porcentaje de aciertos acumulado, hora por hora</p>
+      <div class="lienzo"><canvas id="gTend" aria-label="Tendencia de la efectividad"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Matriz de confusión · últimas 24 h</h2>
+      <p class="nota" id="nMatriz"></p>
+      <div class="matriz" id="matriz"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Comparación de modelos · últimas 24 h</h2>
+    <p class="nota">Efectividad de cada modelo contra la lluvia real de las últimas 24 horas</p>
+    <div class="lienzo bajo"><canvas id="gComp" aria-label="Comparación de modelos"></canvas></div>
+  </section>
+
+  <section class="card">
+    <h2>Registro granular</h2>
+    <p class="nota">Historial de predicciones. Haz clic en un encabezado para ordenar.</p>
+    <div class="tabla">
+      <table>
+        <thead><tr>
+          <th data-k="hora_objetivo">Hora objetivo</th>
+          <th data-k="modelo">Modelo</th>
+          <th data-k="prediccion">Predicción</th>
+          <th data-k="valor_extra">Valor extra</th>
+          <th data-k="lluvia_real_mm">Lluvia real (mm)</th>
+          <th data-k="real">¿Llovió?</th>
+          <th data-k="acierto">Resultado</th>
+        </tr></thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer id="pie"></footer>
+</div>
+
+<script>
+const RUTAS = {
+  estado: 'data/estado_clima.json',
+  historial: 'data/historial_predicciones.csv',
+  auditoria: 'data/auditoria_24h.csv',
+};
+const REFRESCO_MS = 5 * 60 * 1000;
+const estado = { datos: null, hist: [], aud: [], orden: { k: 'hora_objetivo', asc: false }, graficos: {} };
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const $ = id => document.getElementById(id);
+const hhmm = t => (t || '').slice(11, 16);
+const dia = t => (t || '').slice(8, 10) + '/' + (t || '').slice(5, 7);
+const num = v => (v === '' || v === null || v === undefined || isNaN(+v)) ? null : +v;
+
+function parseCSV(texto) {
+  const filas = [];
+  let fila = [], campo = '', comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"' && texto[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') comillas = false;
+      else campo += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ',') { fila.push(campo); campo = ''; }
+    else if (c === '\n') { fila.push(campo); filas.push(fila); fila = []; campo = ''; }
+    else if (c !== '\r') campo += c;
+  }
+  if (campo !== '' || fila.length) { fila.push(campo); filas.push(fila); }
+  const [cab, ...resto] = filas.filter(f => f.length > 1);
+  return (resto || []).map(f => Object.fromEntries(cab.map((k, j) => [k, f[j] ?? ''])));
+}
+
+async function traer(ruta, tipo) {
+  const r = await fetch(`${ruta}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error(`${ruta} (${r.status})`);
+  return tipo === 'json' ? r.json() : parseCSV(await r.text());
+}
+
+async function cargar() {
+  try {
+    const [datos, hist, aud] = await Promise.all([
+      traer(RUTAS.estado, 'json'), traer(RUTAS.historial, 'csv'), traer(RUTAS.auditoria, 'csv'),
+    ]);
+    Object.assign(estado, { datos, hist, aud });
+    $('error').style.display = 'none';
+    llenarModelos();
+    dibujar();
+  } catch (e) {
+    $('error').textContent = 'No se pudieron leer los datos todavía: ' + e.message +
+      '. Si el proyecto es nuevo, espera a que el workflow corra por primera vez.';
+    $('error').style.display = 'block';
+  }
+}
+
+function llenarModelos() {
+  const sel = $('fModelo');
+  const modelos = Object.keys(estado.datos.proxima_hora);
+  if (sel.options.length === modelos.length) return;
+  const actual = sel.value || estado.datos.modelo_principal;
+  sel.innerHTML = modelos.map(m => `<option>${m}</option>`).join('');
+  sel.value = modelos.includes(actual) ? actual : modelos[0];
+}
+
+function textoExtra(p) {
+  if (!p || p.valor_extra === null || p.valor_extra === '' || p.valor_extra === undefined) return 'Regla del árbol';
+  return p.tipo_valor_extra === 'mm' ? `${(+p.valor_extra).toFixed(2)} mm estimados` : `${(+p.valor_extra).toFixed(1)}% de probabilidad`;
+}
+
+function filasFiltradas() {
+  const modelo = $('fModelo').value;
+  const rango = +$('fRango').value;
+  let filas = estado.hist.filter(f => f.modelo === modelo);
+  if (rango && filas.length) {
+    const ultima = new Date(filas.map(f => f.hora_objetivo).sort().at(-1));
+    filas = filas.filter(f => (ultima - new Date(f.hora_objetivo)) / 36e5 < rango);
+  }
+  return filas.sort((a, b) => a.hora_objetivo.localeCompare(b.hora_objetivo));
+}
+
+function dibujar() {
+  const d = estado.datos, modelo = $('fModelo').value, filas = filasFiltradas();
+  const verificadas = filas.filter(f => f.acierto === 'Si' || f.acierto === 'No');
+  const aciertos = verificadas.filter(f => f.acierto === 'Si').length;
+  const aud = estado.aud.find(f => f.modelo === modelo);
+
+  $('subtitulo').textContent = `Pronóstico de lluvia por hora · ${d.sector}`;
+  const p = d.proxima_hora[modelo];
+  $('kProx').textContent = p.prediccion === 'Si' ? 'Sí llueve' : 'No llueve';
+  $('kProxDet').textContent = `${hhmm(d.hora_objetivo)} · ${textoExtra(p)}`;
+  $('kVivo').textContent = verificadas.length ? `${(aciertos / verificadas.length * 100).toFixed(1)}%` : '—';
+  $('kVivoDet').textContent = verificadas.length
+    ? `${aciertos} aciertos de ${verificadas.length} horas verificadas`
+    : 'La primera verificación llega en la próxima hora';
+  $('kAud').textContent = aud ? `${(+aud.efectividad).toFixed(1)}%` : '—';
+  $('kAudDet').textContent = aud ? `${aud.FP} falsos positivos · ${aud.FN} falsos negativos` : '';
+  $('kModelo').textContent = modelo;
+  $('kModeloDet').textContent = `Última hora de los datos leídos del clima: ${dia(d.ultima_hora_datos)} ${hhmm(d.ultima_hora_datos)}`;
+
+  // Próximas 6 horas
+  $('notaSeis').textContent = `Predicción de ${modelo} para cada hora`;
+  $('seis').innerHTML = d.pronostico_6h.map(h => {
+    const m = h.modelos[modelo];
+    const si = m.prediccion === 'Si';
+    return `<div class="hora">
+      <div class="h">${hhmm(h.hora)}</div>
+      <div class="p">${h.temperatura.toFixed(1)}°</div>
+      <span class="chip ${si ? 'si' : 'no'}">${si ? '☂ Sí' : '☀ No'}</span>
+      <div class="m">${m.valor_extra === null ? 'Árbol' : m.tipo_valor_extra === 'mm' ? (+m.valor_extra).toFixed(2) + ' mm' : (+m.valor_extra).toFixed(0) + '%'}</div>
+      <div class="m">💧 ${h.humedad}% · 🌬 ${h.viento} km/h</div>
+    </div>`;
+  }).join('');
+
+  const horas6 = d.pronostico_6h.map(h => hhmm(h.hora));
+  linea('gTemp', horas6, d.pronostico_6h.map(h => h.temperatura), 'Temperatura', css('--series-2'), ' °C');
+  linea('gHum', horas6, d.pronostico_6h.map(h => h.humedad), 'Humedad', css('--series-3'), ' %');
+
+  // Valor extra por hora (probabilidad o mm)
+  const tipo = (filas.find(f => f.tipo_valor_extra) || {}).tipo_valor_extra;
+  const etiquetas = filas.map(f => `${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)}`);
+  if (tipo) {
+    const esMm = tipo === 'mm';
+    $('tValor').textContent = esMm ? 'Lluvia estimada por hora (mm)' : 'Probabilidad de lluvia por hora (%)';
+    $('nValor').textContent = esMm
+      ? `Sobre ${d.umbral_lineal_mm} mm el modelo dice que sí llueve (línea gris)`
+      : 'Sobre 50% el modelo dice que sí llueve (línea gris)';
+    barras('gValor', etiquetas, filas.map(f => num(f.valor_extra)), esMm ? d.umbral_lineal_mm : 50, esMm ? ' mm' : ' %', filas);
+  } else {
+    $('tValor').textContent = 'Predicción por hora';
+    $('nValor').textContent = 'El árbol de decisión responde Sí/No con sus reglas, sin probabilidad.';
+    barras('gValor', etiquetas, filas.map(f => f.prediccion === 'Si' ? 1 : 0), null, '', filas, true);
+  }
+
+  // Aciertos y fallos
+  $('franja').innerHTML = verificadas.length ? verificadas.map(f => {
+    const ok = f.acierto === 'Si';
+    return `<div class="celda ${ok ? 'ok' : 'mal'}" title="${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)} · predijo ${f.prediccion}, llovió ${f.real}">${ok ? '✓' : '✗'}</div>`;
+  }).join('') : '<div class="vacio">Todavía no hay horas verificadas.</div>';
+
+  // Tendencia de efectividad acumulada
+  let a = 0;
+  const tend = verificadas.map((f, i) => { if (f.acierto === 'Si') a++; return +(a / (i + 1) * 100).toFixed(1); });
+  linea('gTend', verificadas.map(f => `${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)}`), tend, 'Efectividad acumulada', css('--series-1'), ' %', [0, 100]);
+
+  // Matriz de confusión (auditoría 24 h)
+  if (aud) {
+    const vals = [+aud.VN, +aud.FP, +aud.FN, +aud.VP], max = Math.max(...vals, 1);
+    const tono = v => v === 0 ? 'var(--seq-0)' : v / max > .66 ? 'var(--seq-3)' : v / max > .33 ? 'var(--seq-2)' : 'var(--seq-1)';
+    const tinta = v => v / max > .66 ? '#fff' : 'var(--text-primary)';
+    const c = (v, t) => `<div class="c" style="background:${tono(v)};color:${tinta(v)}" title="${t}: ${v}"><b>${v}</b>${t}</div>`;
+    $('nMatriz').textContent = `${aud.horas} horas · llovió en ${aud.horas_con_lluvia} · efectividad ${(+aud.efectividad).toFixed(1)}%`;
+    $('matriz').innerHTML = `<div></div><div class="t">Predijo No</div><div class="t">Predijo Sí</div>
+      <div class="t">Real No</div>${c(vals[0], 'Verdaderos negativos')}${c(vals[1], 'Falsos positivos')}
+      <div class="t">Real Sí</div>${c(vals[2], 'Falsos negativos')}${c(vals[3], 'Verdaderos positivos')}`;
+  }
+
+  // Comparación de modelos
+  const comp = [...estado.aud].sort((x, y) => +y.efectividad - +x.efectividad);
+  barrasH('gComp', comp.map(f => f.modelo), comp.map(f => +f.efectividad), modelo);
+
+  tabla(filas);
+  $('pie').textContent = `Datos: Open-Meteo · Última ejecución del modelo: ${d.fecha_ejecucion} (hora de Ecuador) · ` +
+    `La página se refresca sola cada 5 minutos; el clima cambia una vez por hora.`;
+}
+
+function base(tipo, data, opciones) {
+  return {
+    type: tipo, data,
+    options: Object.assign({
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { padding: 10 } },
+    }, opciones),
+  };
+}
+function ejes(sufijo, rango) {
+  const tinta = css('--text-secondary'), grid = css('--grid');
+  return {
+    x: { grid: { display: false }, ticks: { color: tinta, maxRotation: 0, autoSkip: true } },
+    y: { grid: { color: grid }, border: { display: false }, ticks: { color: tinta, callback: v => v + sufijo },
+         ...(rango ? { min: rango[0], max: rango[1] } : {}) },
+  };
+}
+function pintar(id, config) {
+  if (estado.graficos[id]) estado.graficos[id].destroy();
+  estado.graficos[id] = new Chart($(id), config);
+}
+function linea(id, x, y, nombre, color, sufijo, rango) {
+  pintar(id, base('line', { labels: x, datasets: [{
+    label: nombre, data: y, borderColor: color, backgroundColor: color, borderWidth: 2,
+    pointRadius: 4, pointHoverRadius: 6, tension: .3 }] },
+    { scales: ejes(sufijo, rango), plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: c => ` ${nombre}: ${c.parsed.y}${sufijo}` } } } }));
+}
+function barras(id, x, y, umbral, sufijo, filas, binario) {
+  const color = css('--series-1');
+  const datasets = [{ type: 'bar', label: binario ? 'Predicción' : 'Valor', data: y, backgroundColor: color,
+    borderRadius: { topLeft: 4, topRight: 4 }, borderSkipped: 'bottom', maxBarThickness: 28 }];
+  if (umbral !== null) datasets.push({ type: 'line', label: 'Umbral', data: y.map(() => umbral),
+    borderColor: css('--text-secondary'), borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0 });
+  pintar(id, base('bar', { labels: x, datasets }, {
+    scales: binario
+      ? { ...ejes(''), y: { ...ejes('').y, min: 0, max: 1, ticks: { stepSize: 1, color: css('--text-secondary'), callback: v => v ? 'Sí' : 'No' } } }
+      : ejes(sufijo),
+    plugins: { legend: { display: false }, tooltip: { callbacks: {
+      label: c => c.dataset.label === 'Umbral' ? ` Umbral: ${c.parsed.y}${sufijo}`
+        : binario ? ` Predicción: ${c.parsed.y ? 'Sí' : 'No'}` : ` ${c.parsed.y}${sufijo}`,
+      afterBody: items => { const f = filas[items[0].dataIndex];
+        return f && f.real ? `Llovió: ${f.real} (${f.lluvia_real_mm} mm) · ${f.acierto === 'Si' ? 'Acierto' : 'Fallo'}` : 'Aún sin verificar'; },
+    } } },
+  }));
+}
+function barrasH(id, x, y, elegido) {
+  const fuerte = css('--series-1'), suave = css('--seq-1');
+  pintar(id, base('bar', { labels: x, datasets: [{ data: y,
+    backgroundColor: x.map(m => m === elegido ? fuerte : suave), borderRadius: 4, maxBarThickness: 22 }] }, {
+    indexAxis: 'y', interaction: { mode: 'nearest', intersect: true },
+    scales: { x: { min: 0, max: 100, grid: { color: css('--grid') }, border: { display: false },
+                   ticks: { color: css('--text-secondary'), callback: v => v + ' %' } },
+              y: { grid: { display: false }, ticks: { color: css('--text-primary') } } },
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` Efectividad: ${c.parsed.x}%` } } },
+  }));
+}
+
+function tabla(filas) {
+  const { k, asc } = estado.orden;
+  const ord = [...filas].sort((a, b) => {
+    const x = num(a[k]) ?? a[k], y = num(b[k]) ?? b[k];
+    return (x > y ? 1 : x < y ? -1 : 0) * (asc ? 1 : -1);
+  });
+  $('tabla').innerHTML = ord.length ? ord.map(f => `<tr>
+    <td>${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)}</td>
+    <td>${f.modelo}</td>
+    <td>${f.prediccion === 'Si' ? 'Sí llueve' : 'No llueve'}</td>
+    <td>${textoExtra(f)}</td>
+    <td>${f.lluvia_real_mm === '' ? '—' : (+f.lluvia_real_mm).toFixed(1)}</td>
+    <td>${f.real === '' ? 'Pendiente' : f.real === 'Si' ? 'Sí' : 'No'}</td>
+    <td>${f.acierto === 'Si' ? '<span class="ok-t">✓ Acierto</span>' : f.acierto === 'No' ? '<span class="mal-t">✗ Fallo</span>' : '—'}</td>
+  </tr>`).join('') : '<tr><td colspan="7" class="vacio">Sin registros en este periodo.</td></tr>';
+}
+
+document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => {
+  const k = th.dataset.k;
+  estado.orden = { k, asc: estado.orden.k === k ? !estado.orden.asc : true };
+  tabla(filasFiltradas());
+}));
+$('fModelo').addEventListener('change', dibujar);
+$('fRango').addEventListener('change', dibujar);
+$('btnActualizar').addEventListener('click', cargar);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => estado.datos && dibujar());
+
+cargar();
+setInterval(cargar, REFRESCO_MS);
+</script>
+</body>
+</html>
