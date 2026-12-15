@@ -332,7 +332,7 @@ function dibujar() {
   $('kProxDet').textContent = `${hhmm(d.hora_objetivo)} · ${textoExtra(p)}`;
   $('kVivo').textContent = verificadas.length ? `${(aciertos / verificadas.length * 100).toFixed(1)}%` : '—';
   $('kVivoDet').textContent = verificadas.length
-    ? `${aciertos} aciertos de ${verificadas.length} horas verificadas`
+    ? `${aciertos} ${aciertos === 1 ? 'acierto' : 'aciertos'} de ${verificadas.length} ${verificadas.length === 1 ? 'hora verificada' : 'horas verificadas'}`
     : 'Se verifica en la próxima hora';
   $('kAud').textContent = aud ? `${(+aud.efectividad).toFixed(1)}%` : '—';
   $('kAudDet').textContent = aud ? `${aud.FP} falsos positivos · ${aud.FN} falsos negativos` : '';
@@ -378,7 +378,7 @@ function dibujar() {
 
   // Aciertos y fallos
   $('resumen').innerHTML = verificadas.length
-    ? `<b>${aciertos}</b> aciertos y <b>${verificadas.length - aciertos}</b> fallos en ${verificadas.length} horas`
+    ? `<b>${aciertos}</b> ${aciertos === 1 ? 'acierto' : 'aciertos'} y <b>${verificadas.length - aciertos}</b> ${verificadas.length - aciertos === 1 ? 'fallo' : 'fallos'} en ${verificadas.length} ${verificadas.length === 1 ? 'hora' : 'horas'}`
     : '';
   $('franja').innerHTML = verificadas.length ? verificadas.map(f => {
     const ok = f.acierto === 'Si';
