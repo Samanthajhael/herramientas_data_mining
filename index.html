@@ -7,44 +7,27 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
-    color-scheme: light;
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --text-primary: #191919;
-    --text-secondary: #666666;
-    --grid: #e6e8eb;
-    --series-1: #257de0;
-    --series-2: #f47230;
-    --series-3: #00b894;
-    --seq-0: #eef5fe;
-    --seq-1: #cce3fd;
-    --seq-2: #84b9f3;
-    --seq-3: #2370cd;
+    color-scheme: dark;
+    --bg: #070b14;
+    --card: #0f1623;
+    --card-2: #16202f;
+    --text-primary: #eef2f7;
+    --text-secondary: #94a0b4;
+    --grid: #223047;
+    --blue: #3b8cff;
+    --blue-strong: #1f6fe8;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --seq-0: #142033;
+    --seq-1: #1b3a63;
+    --seq-2: #1b64be;
+    --seq-3: #3b8cff;
+    --sun: #ffc531;
     --good: #0aac23;
-    --good-text: #006c10;
+    --good-text: #3fd25a;
     --critical: #dc3c3d;
-    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 8px rgba(16, 24, 40, .04);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #111214;
-      --card: #191919;
-      --text-primary: #efefef;
-      --text-secondary: #9c9c9c;
-      --grid: #2c2e31;
-      --series-1: #338ced;
-      --series-2: #e76624;
-      --series-3: #00a888;
-      --seq-0: #1f2733;
-      --seq-1: #1b3a63;
-      --seq-2: #1b64be;
-      --seq-3: #519ced;
-      --good: #0aac23;
-      --good-text: #3fd25a;
-      --critical: #dc3c3d;
-      --shadow: none;
-    }
+    --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
   }
   * { box-sizing: border-box; }
   body {
@@ -53,17 +36,30 @@
   }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
   header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-  h1 { font-size: 26px; margin: 0; letter-spacing: -.01em; }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -.01em; }
+  h1 span { color: var(--blue); }
   .sub { color: var(--text-secondary); margin: 4px 0 0; }
   h2 { font-size: 15px; margin: 0 0 4px; }
-  .nota { color: var(--text-secondary); font-size: 13px; margin: 0 0 12px; }
+  h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px !important; }
+  .info {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--card-2); color: var(--blue);
+    font: 700 11px/1 Georgia, serif; font-style: italic; cursor: help; flex: none;
+  }
+  .info .nota {
+    display: none; position: absolute; left: 50%; top: 26px; transform: translateX(-50%); z-index: 20;
+    width: max-content; max-width: 280px; padding: 8px 12px; border-radius: 10px;
+    background: #24324a; color: var(--text-primary); font: 400 13px/1.4 system-ui, sans-serif; font-style: normal;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  }
+  .info:hover .nota, .info:focus .nota { display: block; }
   .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .filtros label { font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
   select, button {
-    font: inherit; font-size: 14px; color: var(--text-primary); background: var(--card);
+    font: inherit; font-size: 14px; color: var(--text-primary); background: var(--card-2);
     border: 0; border-radius: 10px; padding: 8px 12px; box-shadow: var(--shadow); cursor: pointer;
   }
-  button.primario { background: var(--series-1); color: #fff; align-self: flex-end; }
+  button.primario { background: var(--blue); color: #fff; align-self: flex-end; font-weight: 600; }
   button:focus-visible, select:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
   .grid { display: grid; gap: 16px; }
   .kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
@@ -73,23 +69,30 @@
   .kpi .etq { font-size: 12px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; }
   .kpi .valor { font-size: 34px; font-weight: 700; margin: 6px 0 2px; line-height: 1.1; }
   .kpi .det { font-size: 13px; color: var(--text-secondary); }
-  .kpi.hero { background: var(--series-1); color: #fff; }
+  .kpi.hero { background: linear-gradient(135deg, var(--blue-strong), var(--blue)); color: #fff; box-shadow: 0 10px 30px rgba(59,140,255,.35); }
+  .kpi .valor { color: var(--text-primary); }
+  .kpi:not(.hero) .valor.azul { color: var(--blue); }
   .kpi.hero .etq, .kpi.hero .det { color: rgba(255, 255, 255, .85); }
   .seis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .hora { background: var(--bg); border-radius: 12px; padding: 10px; text-align: center; }
+  .hora { background: var(--card-2); border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .hora.lluvia { box-shadow: inset 0 0 0 1px rgba(59,140,255,.45); }
   .hora .h { font-weight: 600; }
   .hora .p { font-size: 20px; font-weight: 700; margin: 4px 0; }
   .hora .m { font-size: 12px; color: var(--text-secondary); }
+  .icono { width: 34px; height: 34px; margin: 2px auto 4px; display: block; }
   .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
-  .chip.si { background: var(--seq-1); color: var(--text-primary); }
-  .chip.no { background: var(--grid); color: var(--text-primary); }
+  .chip.si { background: rgba(59,140,255,.18); color: #8cc0ff; }
+  .chip.no { background: rgba(255,197,49,.14); color: var(--sun); }
   .lienzo { position: relative; height: 240px; }
   .lienzo.bajo { height: 200px; }
   .franja { display: flex; flex-wrap: wrap; gap: 6px; }
   .celda {
-    width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
-    color: #fff; font-weight: 700; font-size: 15px; cursor: default;
+    width: 46px; height: 46px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 16px; line-height: 1.1; cursor: default;
   }
+  .celda small { font-size: 10px; font-weight: 600; opacity: .9; }
+  .resumen { font-size: 14px; margin: 0 0 10px; color: var(--text-secondary); }
+  .resumen b { color: var(--text-primary); }
   .celda.ok { background: var(--good); }
   .celda.mal { background: var(--critical); }
   .leyenda { display: flex; gap: 14px; font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
@@ -120,8 +123,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>¿Llueve en La Morita?</h1>
-      <p class="sub" id="subtitulo">Pronóstico de lluvia por hora · Tumbaco</p>
+      <h1>¿Llueve en <span>La Morita</span>?</h1>
+      <p class="sub" id="subtitulo" style="margin-top:6px">Pronóstico de lluvia por hora · Tumbaco</p>
     </div>
     <div class="filtros">
       <label>Modelo
@@ -165,33 +168,29 @@
   </section>
 
   <section class="card" style="margin-bottom:16px">
-    <h2>Próximas 6 horas</h2>
-    <p class="nota" id="notaSeis"></p>
+    <h2>Próximas 6 horas <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip" id="notaSeis"></span></span></h2>
     <div class="seis" id="seis"></div>
   </section>
 
   <section class="grid dos">
     <div class="card">
-      <h2>Temperatura (°C)</h2>
-      <p class="nota">Pronóstico de las próximas 6 horas</p>
+      <h2>Temperatura (°C) <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Pronóstico de las próximas 6 horas</span></span></h2>
       <div class="lienzo bajo"><canvas id="gTemp" aria-label="Temperatura pronosticada"></canvas></div>
     </div>
     <div class="card">
-      <h2>Humedad relativa (%)</h2>
-      <p class="nota">Pronóstico de las próximas 6 horas</p>
+      <h2>Humedad relativa (%) <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Pronóstico de las próximas 6 horas</span></span></h2>
       <div class="lienzo bajo"><canvas id="gHum" aria-label="Humedad pronosticada"></canvas></div>
     </div>
   </section>
 
   <section class="grid tres">
     <div class="card">
-      <h2 id="tValor">Probabilidad de lluvia por hora</h2>
-      <p class="nota" id="nValor"></p>
+      <h2><span id="tValor">Probabilidad de lluvia por hora</span> <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip" id="nValor"></span></span></h2>
       <div class="lienzo"><canvas id="gValor" aria-label="Predicción por hora"></canvas></div>
     </div>
     <div class="card">
-      <h2>Aciertos y fallos hora a hora</h2>
-      <p class="nota">Cada cuadro es una hora ya verificada con la lluvia real</p>
+      <h2>Aciertos y fallos hora a hora <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Cada cuadro es una hora que ya pasó: verde si el modelo acertó si llovía o no, rojo si se equivocó. Pasa el mouse por un cuadro para ver el detalle.</span></span></h2>
+      <p class="resumen" id="resumen"></p>
       <div class="franja" id="franja"></div>
       <div class="leyenda">
         <span><i class="punto" style="background:var(--good)"></i>✓ Acierto</span>
@@ -202,26 +201,23 @@
 
   <section class="grid tres">
     <div class="card">
-      <h2>Tendencia de la efectividad</h2>
-      <p class="nota">Porcentaje de aciertos acumulado, hora por hora</p>
+      <h2>Tendencia de la efectividad <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Porcentaje de aciertos acumulado, hora por hora</span></span></h2>
+      <div class="vacio" id="vacioTend" style="display:none;padding:8px 0">La línea aparece desde la segunda hora verificada.</div>
       <div class="lienzo"><canvas id="gTend" aria-label="Tendencia de la efectividad"></canvas></div>
     </div>
     <div class="card">
-      <h2>Matriz de confusión · últimas 24 h</h2>
-      <p class="nota" id="nMatriz"></p>
+      <h2>Matriz de confusión · últimas 24 h <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip" id="nMatriz"></span></span></h2>
       <div class="matriz" id="matriz"></div>
     </div>
   </section>
 
   <section class="card" style="margin-bottom:16px">
-    <h2>Comparación de modelos · últimas 24 h</h2>
-    <p class="nota">Efectividad de cada modelo contra la lluvia real de las últimas 24 horas</p>
+    <h2>Comparación de modelos · últimas 24 h <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Efectividad de cada modelo contra la lluvia real de las últimas 24 horas</span></span></h2>
     <div class="lienzo bajo"><canvas id="gComp" aria-label="Comparación de modelos"></canvas></div>
   </section>
 
   <section class="card">
-    <h2>Registro granular</h2>
-    <p class="nota">Historial de predicciones. Haz clic en un encabezado para ordenar.</p>
+    <h2>Registro granular <span class="info" tabindex="0" aria-label="Más información">i<span class="nota" role="tooltip">Historial de predicciones. Haz clic en un encabezado para ordenar.</span></span></h2>
     <div class="tabla">
       <table>
         <thead><tr>
@@ -248,6 +244,8 @@ const RUTAS = {
   auditoria: 'data/auditoria_24h.csv',
 };
 const REFRESCO_MS = 5 * 60 * 1000;
+const ICONO_LLUVIA = `<svg class="icono" viewBox="0 0 24 24" aria-label="Paraguas: llueve"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z" fill="#3b8cff"/><path d="M12 12v6.5a2 2 0 0 1-4 0" fill="none" stroke="#cfe3ff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 1.5v1.5" stroke="#cfe3ff" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="17" r="1" fill="#7fb6ff"/><circle cx="18.5" cy="16" r="1" fill="#7fb6ff"/><circle cx="16" cy="20.5" r="1" fill="#7fb6ff"/></svg>`;
+const ICONO_SOL = `<svg class="icono" viewBox="0 0 24 24" aria-label="Sol: no llueve"><circle cx="12" cy="12" r="4.5" fill="#ffc531"/><g stroke="#ffc531" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>`;
 const estado = { datos: null, hist: [], aud: [], orden: { k: 'hora_objetivo', asc: false }, graficos: {} };
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -335,23 +333,26 @@ function dibujar() {
   $('kVivo').textContent = verificadas.length ? `${(aciertos / verificadas.length * 100).toFixed(1)}%` : '—';
   $('kVivoDet').textContent = verificadas.length
     ? `${aciertos} aciertos de ${verificadas.length} horas verificadas`
-    : 'La primera verificación llega en la próxima hora';
+    : 'Se verifica en la próxima hora';
   $('kAud').textContent = aud ? `${(+aud.efectividad).toFixed(1)}%` : '—';
   $('kAudDet').textContent = aud ? `${aud.FP} falsos positivos · ${aud.FN} falsos negativos` : '';
+  $('kVivo').classList.add('azul'); $('kAud').classList.add('azul');
   $('kModelo').textContent = modelo;
-  $('kModeloDet').textContent = `Última hora de los datos leídos del clima: ${dia(d.ultima_hora_datos)} ${hhmm(d.ultima_hora_datos)}`;
+  $('kModeloDet').textContent = `Datos del clima: ${dia(d.ultima_hora_datos)} ${hhmm(d.ultima_hora_datos)}`;
+  $('kModeloDet').title = 'Última hora de los datos leídos del clima';
 
   // Próximas 6 horas
   $('notaSeis').textContent = `Predicción de ${modelo} para cada hora`;
   $('seis').innerHTML = d.pronostico_6h.map(h => {
     const m = h.modelos[modelo];
     const si = m.prediccion === 'Si';
-    return `<div class="hora">
+    return `<div class="hora ${si ? 'lluvia' : ''}">
       <div class="h">${hhmm(h.hora)}</div>
       <div class="p">${h.temperatura.toFixed(1)}°</div>
-      <span class="chip ${si ? 'si' : 'no'}">${si ? '☂ Sí' : '☀ No'}</span>
+      ${si ? ICONO_LLUVIA : ICONO_SOL}
+      <span class="chip ${si ? 'si' : 'no'}">${si ? 'Llueve' : 'No llueve'}</span>
       <div class="m">${m.valor_extra === null ? 'Árbol' : m.tipo_valor_extra === 'mm' ? (+m.valor_extra).toFixed(2) + ' mm' : (+m.valor_extra).toFixed(0) + '%'}</div>
-      <div class="m">💧 ${h.humedad}% · 🌬 ${h.viento} km/h</div>
+      <div class="m" title="Humedad y viento">💧 ${h.humedad}% · 🌬 ${h.viento}</div>
     </div>`;
   }).join('');
 
@@ -376,14 +377,18 @@ function dibujar() {
   }
 
   // Aciertos y fallos
+  $('resumen').innerHTML = verificadas.length
+    ? `<b>${aciertos}</b> aciertos y <b>${verificadas.length - aciertos}</b> fallos en ${verificadas.length} horas`
+    : '';
   $('franja').innerHTML = verificadas.length ? verificadas.map(f => {
     const ok = f.acierto === 'Si';
-    return `<div class="celda ${ok ? 'ok' : 'mal'}" title="${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)} · predijo ${f.prediccion}, llovió ${f.real}">${ok ? '✓' : '✗'}</div>`;
+    return `<div class="celda ${ok ? 'ok' : 'mal'}" title="${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)} · dijo ${f.prediccion === 'Si' ? 'Sí llueve' : 'No llueve'} · llovió: ${f.real === 'Si' ? 'Sí' : 'No'}">${ok ? '✓' : '✗'}<small>${hhmm(f.hora_objetivo)}</small></div>`;
   }).join('') : '<div class="vacio">Todavía no hay horas verificadas.</div>';
 
   // Tendencia de efectividad acumulada
   let a = 0;
   const tend = verificadas.map((f, i) => { if (f.acierto === 'Si') a++; return +(a / (i + 1) * 100).toFixed(1); });
+  $('vacioTend').style.display = tend.length < 2 ? 'block' : 'none';
   linea('gTend', verificadas.map(f => `${dia(f.hora_objetivo)} ${hhmm(f.hora_objetivo)}`), tend, 'Efectividad acumulada', css('--series-1'), ' %', [0, 100]);
 
   // Matriz de confusión (auditoría 24 h)
@@ -403,8 +408,7 @@ function dibujar() {
   barrasH('gComp', comp.map(f => f.modelo), comp.map(f => +f.efectividad), modelo);
 
   tabla(filas);
-  $('pie').textContent = `Datos: Open-Meteo · Última ejecución del modelo: ${d.fecha_ejecucion} (hora de Ecuador) · ` +
-    `La página se refresca sola cada 5 minutos; el clima cambia una vez por hora.`;
+  $('pie').textContent = `Datos: Open-Meteo · Actualizado: ${d.fecha_ejecucion} (hora de Ecuador)`;
 }
 
 function base(tipo, data, opciones) {
@@ -491,7 +495,6 @@ document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click
 $('fModelo').addEventListener('change', dibujar);
 $('fRango').addEventListener('change', dibujar);
 $('btnActualizar').addEventListener('click', cargar);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => estado.datos && dibujar());
 
 cargar();
 setInterval(cargar, REFRESCO_MS);
