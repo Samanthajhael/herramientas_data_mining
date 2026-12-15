@@ -1,0 +1,6 @@
+fecha_ejecucion,ultima_hora_datos,modelo,VP,VN,FP,FN,horas,efectividad,horas_con_lluvia
+2026-12-14 20:50,2026-12-14T20:00,Regresión lineal,1,18,3,2,24,79.2,3
+2026-12-14 20:50,2026-12-14T20:00,Regresión logística,2,19,2,1,24,87.5,3
+2026-12-14 20:50,2026-12-14T20:00,Árbol de decisión,3,11,10,0,24,58.3,3
+2026-12-14 20:50,2026-12-14T20:00,Random Forest,1,16,5,2,24,70.8,3
+2026-12-14 20:50,2026-12-14T20:00,kNN,1,15,6,2,24,66.7,3
