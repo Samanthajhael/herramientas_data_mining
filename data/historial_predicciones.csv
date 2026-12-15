@@ -1,6 +1,11 @@
 fecha_ejecucion,hora_objetivo,modelo,prediccion,valor_extra,tipo_valor_extra,temperatura,humedad,viento,lluvia_real_mm,real,acierto
-2026-12-14 20:50,2026-12-14T21:00,Random Forest,Si,70.1,probabilidad,15.7,88,2.7,,,
-2026-12-14 20:50,2026-12-14T21:00,Regresión lineal,Si,0.356,mm,15.7,88,2.7,,,
-2026-12-14 20:50,2026-12-14T21:00,Regresión logística,Si,53.1,probabilidad,15.7,88,2.7,,,
-2026-12-14 20:50,2026-12-14T21:00,kNN,No,40.0,probabilidad,15.7,88,2.7,,,
-2026-12-14 20:50,2026-12-14T21:00,Árbol de decisión,Si,,,15.7,88,2.7,,,
+2026-12-14 20:50,2026-12-14T21:00,Random Forest,Si,70.1,probabilidad,15.7,88,2.7,0.0,No,No
+2026-12-14 20:50,2026-12-14T21:00,Regresión lineal,Si,0.356,mm,15.7,88,2.7,0.0,No,No
+2026-12-14 20:50,2026-12-14T21:00,Regresión logística,Si,53.1,probabilidad,15.7,88,2.7,0.0,No,No
+2026-12-14 20:50,2026-12-14T21:00,kNN,No,40.0,probabilidad,15.7,88,2.7,0.0,No,Si
+2026-12-14 20:50,2026-12-14T21:00,Árbol de decisión,Si,,,15.7,88,2.7,0.0,No,No
+2026-12-14 21:20,2026-12-14T22:00,Random Forest,No,15.8,probabilidad,14.7,92,0.8,,,
+2026-12-14 21:20,2026-12-14T22:00,Regresión lineal,No,0.242,mm,14.7,92,0.8,,,
+2026-12-14 21:20,2026-12-14T22:00,Regresión logística,No,35.0,probabilidad,14.7,92,0.8,,,
+2026-12-14 21:20,2026-12-14T22:00,kNN,No,20.0,probabilidad,14.7,92,0.8,,,
+2026-12-14 21:20,2026-12-14T22:00,Árbol de decisión,No,,,14.7,92,0.8,,,
