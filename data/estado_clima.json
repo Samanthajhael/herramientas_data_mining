@@ -2,152 +2,53 @@
   "sector": "La Morita, Tumbaco",
   "latitud": -0.222,
   "longitud": -78.381,
-  "fecha_ejecucion": "2026-12-21 04:37",
-  "ultima_hora_datos": "2026-12-21T04:00",
-  "hora_objetivo": "2026-12-21T05:00",
+  "fecha_ejecucion": "2026-12-21 14:26",
+  "ultima_hora_datos": "2026-12-21T14:00",
+  "hora_objetivo": "2026-12-21T15:00",
   "modelo_principal": "Random Forest",
   "umbral_lineal_mm": 0.3,
   "proxima_hora": {
     "Regresión lineal": {
-      "prediccion": "No",
-      "valor_extra": -0.574,
+      "prediccion": "Si",
+      "valor_extra": 0.622,
       "tipo_valor_extra": "mm"
     },
     "Regresión logística": {
-      "prediccion": "No",
-      "valor_extra": 0.4,
+      "prediccion": "Si",
+      "valor_extra": 92.0,
       "tipo_valor_extra": "probabilidad"
     },
     "Árbol de decisión": {
-      "prediccion": "No",
+      "prediccion": "Si",
       "valor_extra": null,
       "tipo_valor_extra": null
     },
     "Random Forest": {
-      "prediccion": "No",
-      "valor_extra": 30.1,
+      "prediccion": "Si",
+      "valor_extra": 65.1,
       "tipo_valor_extra": "probabilidad"
     },
     "kNN": {
-      "prediccion": "No",
-      "valor_extra": 20.0,
+      "prediccion": "Si",
+      "valor_extra": 60.0,
       "tipo_valor_extra": "probabilidad"
     }
   },
   "pronostico_6h": [
     {
-      "hora": "2026-12-21T05:00",
-      "temperatura": 13.2,
-      "humedad": 77,
-      "viento": 4.3,
+      "hora": "2026-12-21T15:00",
+      "temperatura": 22.6,
+      "humedad": 53,
+      "viento": 11.7,
       "modelos": {
         "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": -0.574,
+          "prediccion": "Si",
+          "valor_extra": 0.622,
           "tipo_valor_extra": "mm"
         },
         "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 0.4,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "Árbol de decisión": {
-          "prediccion": "No",
-          "valor_extra": null,
-          "tipo_valor_extra": null
-        },
-        "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 30.1,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "kNN": {
-          "prediccion": "No",
-          "valor_extra": 20.0,
-          "tipo_valor_extra": "probabilidad"
-        }
-      }
-    },
-    {
-      "hora": "2026-12-21T06:00",
-      "temperatura": 12.9,
-      "humedad": 78,
-      "viento": 4.3,
-      "modelos": {
-        "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": -0.591,
-          "tipo_valor_extra": "mm"
-        },
-        "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 0.3,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "Árbol de decisión": {
-          "prediccion": "No",
-          "valor_extra": null,
-          "tipo_valor_extra": null
-        },
-        "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 24.9,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "kNN": {
-          "prediccion": "No",
-          "valor_extra": 20.0,
-          "tipo_valor_extra": "probabilidad"
-        }
-      }
-    },
-    {
-      "hora": "2026-12-21T07:00",
-      "temperatura": 14.6,
-      "humedad": 71,
-      "viento": 6.5,
-      "modelos": {
-        "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": -0.453,
-          "tipo_valor_extra": "mm"
-        },
-        "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 0.9,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "Árbol de decisión": {
-          "prediccion": "No",
-          "valor_extra": null,
-          "tipo_valor_extra": null
-        },
-        "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 33.2,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "kNN": {
-          "prediccion": "No",
-          "valor_extra": 40.0,
-          "tipo_valor_extra": "probabilidad"
-        }
-      }
-    },
-    {
-      "hora": "2026-12-21T08:00",
-      "temperatura": 16.7,
-      "humedad": 62,
-      "viento": 7.3,
-      "modelos": {
-        "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": -0.39,
-          "tipo_valor_extra": "mm"
-        },
-        "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 1.7,
+          "prediccion": "Si",
+          "valor_extra": 92.0,
           "tipo_valor_extra": "probabilidad"
         },
         "Árbol de decisión": {
@@ -156,41 +57,8 @@
           "tipo_valor_extra": null
         },
         "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 40.2,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "kNN": {
-          "prediccion": "No",
-          "valor_extra": 20.0,
-          "tipo_valor_extra": "probabilidad"
-        }
-      }
-    },
-    {
-      "hora": "2026-12-21T09:00",
-      "temperatura": 18.2,
-      "humedad": 58,
-      "viento": 9.7,
-      "modelos": {
-        "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": -0.149,
-          "tipo_valor_extra": "mm"
-        },
-        "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 7.5,
-          "tipo_valor_extra": "probabilidad"
-        },
-        "Árbol de decisión": {
           "prediccion": "Si",
-          "valor_extra": null,
-          "tipo_valor_extra": null
-        },
-        "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 44.2,
+          "valor_extra": 65.1,
           "tipo_valor_extra": "probabilidad"
         },
         "kNN": {
@@ -201,19 +69,19 @@
       }
     },
     {
-      "hora": "2026-12-21T10:00",
-      "temperatura": 19.8,
-      "humedad": 54,
-      "viento": 11.2,
+      "hora": "2026-12-21T16:00",
+      "temperatura": 21.1,
+      "humedad": 62,
+      "viento": 12.8,
       "modelos": {
         "Regresión lineal": {
-          "prediccion": "No",
-          "valor_extra": 0.07,
+          "prediccion": "Si",
+          "valor_extra": 0.772,
           "tipo_valor_extra": "mm"
         },
         "Regresión logística": {
-          "prediccion": "No",
-          "valor_extra": 25.3,
+          "prediccion": "Si",
+          "valor_extra": 95.2,
           "tipo_valor_extra": "probabilidad"
         },
         "Árbol de decisión": {
@@ -222,13 +90,145 @@
           "tipo_valor_extra": null
         },
         "Random Forest": {
-          "prediccion": "No",
-          "valor_extra": 46.1,
+          "prediccion": "Si",
+          "valor_extra": 67.2,
           "tipo_valor_extra": "probabilidad"
         },
         "kNN": {
-          "prediccion": "No",
-          "valor_extra": 40.0,
+          "prediccion": "Si",
+          "valor_extra": 80.0,
+          "tipo_valor_extra": "probabilidad"
+        }
+      }
+    },
+    {
+      "hora": "2026-12-21T17:00",
+      "temperatura": 19.4,
+      "humedad": 70,
+      "viento": 12.1,
+      "modelos": {
+        "Regresión lineal": {
+          "prediccion": "Si",
+          "valor_extra": 0.75,
+          "tipo_valor_extra": "mm"
+        },
+        "Regresión logística": {
+          "prediccion": "Si",
+          "valor_extra": 93.1,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "Árbol de decisión": {
+          "prediccion": "Si",
+          "valor_extra": null,
+          "tipo_valor_extra": null
+        },
+        "Random Forest": {
+          "prediccion": "Si",
+          "valor_extra": 84.5,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "kNN": {
+          "prediccion": "Si",
+          "valor_extra": 100.0,
+          "tipo_valor_extra": "probabilidad"
+        }
+      }
+    },
+    {
+      "hora": "2026-12-21T18:00",
+      "temperatura": 17.0,
+      "humedad": 89,
+      "viento": 3.9,
+      "modelos": {
+        "Regresión lineal": {
+          "prediccion": "Si",
+          "valor_extra": 0.724,
+          "tipo_valor_extra": "mm"
+        },
+        "Regresión logística": {
+          "prediccion": "Si",
+          "valor_extra": 91.3,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "Árbol de decisión": {
+          "prediccion": "Si",
+          "valor_extra": null,
+          "tipo_valor_extra": null
+        },
+        "Random Forest": {
+          "prediccion": "Si",
+          "valor_extra": 78.4,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "kNN": {
+          "prediccion": "Si",
+          "valor_extra": 60.0,
+          "tipo_valor_extra": "probabilidad"
+        }
+      }
+    },
+    {
+      "hora": "2026-12-21T19:00",
+      "temperatura": 16.1,
+      "humedad": 95,
+      "viento": 4.8,
+      "modelos": {
+        "Regresión lineal": {
+          "prediccion": "Si",
+          "valor_extra": 0.852,
+          "tipo_valor_extra": "mm"
+        },
+        "Regresión logística": {
+          "prediccion": "Si",
+          "valor_extra": 94.7,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "Árbol de decisión": {
+          "prediccion": "Si",
+          "valor_extra": null,
+          "tipo_valor_extra": null
+        },
+        "Random Forest": {
+          "prediccion": "Si",
+          "valor_extra": 83.6,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "kNN": {
+          "prediccion": "Si",
+          "valor_extra": 80.0,
+          "tipo_valor_extra": "probabilidad"
+        }
+      }
+    },
+    {
+      "hora": "2026-12-21T20:00",
+      "temperatura": 15.7,
+      "humedad": 95,
+      "viento": 5.6,
+      "modelos": {
+        "Regresión lineal": {
+          "prediccion": "Si",
+          "valor_extra": 0.809,
+          "tipo_valor_extra": "mm"
+        },
+        "Regresión logística": {
+          "prediccion": "Si",
+          "valor_extra": 92.7,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "Árbol de decisión": {
+          "prediccion": "Si",
+          "valor_extra": null,
+          "tipo_valor_extra": null
+        },
+        "Random Forest": {
+          "prediccion": "Si",
+          "valor_extra": 82.0,
+          "tipo_valor_extra": "probabilidad"
+        },
+        "kNN": {
+          "prediccion": "Si",
+          "valor_extra": 80.0,
           "tipo_valor_extra": "probabilidad"
         }
       }
@@ -236,81 +236,81 @@
   ],
   "efectividad_vivo": {
     "Regresión lineal": {
-      "horas_verificadas": 24,
-      "aciertos": 13,
+      "horas_verificadas": 25,
+      "aciertos": 14,
       "fallos": 11,
-      "efectividad": 54.2
+      "efectividad": 56.0
     },
     "Regresión logística": {
-      "horas_verificadas": 24,
-      "aciertos": 14,
+      "horas_verificadas": 25,
+      "aciertos": 15,
       "fallos": 10,
-      "efectividad": 58.3
+      "efectividad": 60.0
     },
     "Árbol de decisión": {
-      "horas_verificadas": 24,
-      "aciertos": 14,
+      "horas_verificadas": 25,
+      "aciertos": 15,
       "fallos": 10,
-      "efectividad": 58.3
+      "efectividad": 60.0
     },
     "Random Forest": {
-      "horas_verificadas": 24,
-      "aciertos": 14,
+      "horas_verificadas": 25,
+      "aciertos": 15,
       "fallos": 10,
-      "efectividad": 58.3
+      "efectividad": 60.0
     },
     "kNN": {
-      "horas_verificadas": 24,
-      "aciertos": 16,
+      "horas_verificadas": 25,
+      "aciertos": 17,
       "fallos": 8,
-      "efectividad": 66.7
+      "efectividad": 68.0
     }
   },
   "auditoria_24h": {
     "Regresión lineal": {
-      "VP": 4,
-      "VN": 10,
-      "FP": 4,
-      "FN": 6,
-      "horas": 24,
-      "efectividad": 58.3,
-      "horas_con_lluvia": 10
-    },
-    "Regresión logística": {
-      "VP": 9,
-      "VN": 12,
+      "VP": 6,
+      "VN": 15,
       "FP": 2,
       "FN": 1,
       "horas": 24,
       "efectividad": 87.5,
-      "horas_con_lluvia": 10
+      "horas_con_lluvia": 7
+    },
+    "Regresión logística": {
+      "VP": 7,
+      "VN": 15,
+      "FP": 2,
+      "FN": 0,
+      "horas": 24,
+      "efectividad": 91.7,
+      "horas_con_lluvia": 7
     },
     "Árbol de decisión": {
-      "VP": 9,
+      "VP": 6,
       "VN": 9,
-      "FP": 5,
+      "FP": 8,
       "FN": 1,
       "horas": 24,
-      "efectividad": 75.0,
-      "horas_con_lluvia": 10
+      "efectividad": 62.5,
+      "horas_con_lluvia": 7
     },
     "Random Forest": {
-      "VP": 5,
-      "VN": 8,
-      "FP": 6,
-      "FN": 5,
+      "VP": 4,
+      "VN": 13,
+      "FP": 4,
+      "FN": 3,
       "horas": 24,
-      "efectividad": 54.2,
-      "horas_con_lluvia": 10
+      "efectividad": 70.8,
+      "horas_con_lluvia": 7
     },
     "kNN": {
       "VP": 3,
-      "VN": 7,
-      "FP": 7,
-      "FN": 7,
+      "VN": 11,
+      "FP": 6,
+      "FN": 4,
       "horas": 24,
-      "efectividad": 41.7,
-      "horas_con_lluvia": 10
+      "efectividad": 58.3,
+      "horas_con_lluvia": 7
     }
   }
 }
