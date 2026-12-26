@@ -219,8 +219,13 @@ fecha_ejecucion,hora_objetivo,modelo,prediccion,valor_extra,tipo_valor_extra,tem
 2026-12-26 10:14,2026-12-26T11:00,Regresión logística,Si,70.5,probabilidad,21.0,58,8.5,0.0,No,No
 2026-12-26 10:14,2026-12-26T11:00,kNN,Si,60.0,probabilidad,21.0,58,8.5,0.0,No,No
 2026-12-26 10:14,2026-12-26T11:00,Árbol de decisión,Si,,,21.0,58,8.5,0.0,No,No
-2026-12-26 14:40,2026-12-26T15:00,Random Forest,Si,65.2,probabilidad,20.7,60,9.3,,,
-2026-12-26 14:40,2026-12-26T15:00,Regresión lineal,Si,0.434,mm,20.7,60,9.3,,,
-2026-12-26 14:40,2026-12-26T15:00,Regresión logística,Si,76.2,probabilidad,20.7,60,9.3,,,
-2026-12-26 14:40,2026-12-26T15:00,kNN,Si,60.0,probabilidad,20.7,60,9.3,,,
-2026-12-26 14:40,2026-12-26T15:00,Árbol de decisión,Si,,,20.7,60,9.3,,,
+2026-12-26 14:40,2026-12-26T15:00,Random Forest,Si,65.2,probabilidad,20.7,60,9.3,0.5,Si,Si
+2026-12-26 14:40,2026-12-26T15:00,Regresión lineal,Si,0.434,mm,20.7,60,9.3,0.5,Si,Si
+2026-12-26 14:40,2026-12-26T15:00,Regresión logística,Si,76.2,probabilidad,20.7,60,9.3,0.5,Si,Si
+2026-12-26 14:40,2026-12-26T15:00,kNN,Si,60.0,probabilidad,20.7,60,9.3,0.5,Si,Si
+2026-12-26 14:40,2026-12-26T15:00,Árbol de decisión,Si,,,20.7,60,9.3,0.5,Si,Si
+2026-12-26 18:00,2026-12-26T19:00,Random Forest,Si,81.4,probabilidad,16.1,94,5.5,,,
+2026-12-26 18:00,2026-12-26T19:00,Regresión lineal,Si,0.841,mm,16.1,94,5.5,,,
+2026-12-26 18:00,2026-12-26T19:00,Regresión logística,Si,94.2,probabilidad,16.1,94,5.5,,,
+2026-12-26 18:00,2026-12-26T19:00,kNN,Si,60.0,probabilidad,16.1,94,5.5,,,
+2026-12-26 18:00,2026-12-26T19:00,Árbol de decisión,Si,,,16.1,94,5.5,,,
