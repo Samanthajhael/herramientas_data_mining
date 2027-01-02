@@ -329,8 +329,13 @@ fecha_ejecucion,hora_objetivo,modelo,prediccion,valor_extra,tipo_valor_extra,tem
 2027-01-01 13:29,2027-01-01T14:00,Regresión logística,Si,93.7,probabilidad,16.2,94,4.5,0.9,Si,Si
 2027-01-01 13:29,2027-01-01T14:00,kNN,Si,60.0,probabilidad,16.2,94,4.5,0.9,Si,Si
 2027-01-01 13:29,2027-01-01T14:00,Árbol de decisión,Si,,,16.2,94,4.5,0.9,Si,Si
-2027-01-01 19:05,2027-01-01T20:00,Random Forest,Si,69.0,probabilidad,15.3,100,0.6,,,
-2027-01-01 19:05,2027-01-01T20:00,Regresión lineal,Si,0.714,mm,15.3,100,0.6,,,
-2027-01-01 19:05,2027-01-01T20:00,Regresión logística,Si,89.3,probabilidad,15.3,100,0.6,,,
-2027-01-01 19:05,2027-01-01T20:00,kNN,Si,100.0,probabilidad,15.3,100,0.6,,,
-2027-01-01 19:05,2027-01-01T20:00,Árbol de decisión,Si,,,15.3,100,0.6,,,
+2027-01-01 19:05,2027-01-01T20:00,Random Forest,Si,69.0,probabilidad,15.3,100,0.6,1.0,Si,Si
+2027-01-01 19:05,2027-01-01T20:00,Regresión lineal,Si,0.714,mm,15.3,100,0.6,1.0,Si,Si
+2027-01-01 19:05,2027-01-01T20:00,Regresión logística,Si,89.3,probabilidad,15.3,100,0.6,1.0,Si,Si
+2027-01-01 19:05,2027-01-01T20:00,kNN,Si,100.0,probabilidad,15.3,100,0.6,1.0,Si,Si
+2027-01-01 19:05,2027-01-01T20:00,Árbol de decisión,Si,,,15.3,100,0.6,1.0,Si,Si
+2027-01-02 00:55,2027-01-02T01:00,Random Forest,Si,78.8,probabilidad,14.5,97,6.3,,,
+2027-01-02 00:55,2027-01-02T01:00,Regresión lineal,Si,0.686,mm,14.5,97,6.3,,,
+2027-01-02 00:55,2027-01-02T01:00,Regresión logística,Si,83.6,probabilidad,14.5,97,6.3,,,
+2027-01-02 00:55,2027-01-02T01:00,kNN,Si,100.0,probabilidad,14.5,97,6.3,,,
+2027-01-02 00:55,2027-01-02T01:00,Árbol de decisión,Si,,,14.5,97,6.3,,,
